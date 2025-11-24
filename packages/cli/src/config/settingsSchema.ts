@@ -707,6 +707,44 @@ const SETTINGS_SCHEMA = {
         description: 'Skip the next speaker check.',
         showInDialog: true,
       },
+      ggufModelPath: {
+        type: 'string',
+        label: 'GGUF Model Path',
+        category: 'Model',
+        requiresRestart: true,
+        default: undefined as string | undefined,
+        description: oneLine`
+          Path to the GGUF model file for local inference.
+          Required when using authType 'local-gguf'.
+          Can also be set via GGUF_MODEL_PATH environment variable.
+        `,
+        showInDialog: false,
+      },
+      ggufContextSize: {
+        type: 'number',
+        label: 'GGUF Context Size',
+        category: 'Model',
+        requiresRestart: true,
+        default: 8192,
+        description: oneLine`
+          Context window size for GGUF models.
+          Can also be set via GGUF_CONTEXT_SIZE environment variable.
+        `,
+        showInDialog: false,
+      },
+      ggufGpuLayers: {
+        type: 'number',
+        label: 'GGUF GPU Layers',
+        category: 'Model',
+        requiresRestart: true,
+        default: 0,
+        description: oneLine`
+          Number of layers to offload to GPU for GGUF models.
+          0 means CPU-only inference. Higher values = more GPU usage.
+          Can also be set via GGUF_GPU_LAYERS environment variable.
+        `,
+        showInDialog: false,
+      },
     },
   },
 

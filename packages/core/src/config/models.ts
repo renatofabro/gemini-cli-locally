@@ -11,10 +11,23 @@ export const DEFAULT_GEMINI_FLASH_LITE_MODEL = 'gemini-2.5-flash-lite';
 
 export const DEFAULT_GEMINI_MODEL_AUTO = 'auto';
 
+// Granite Code local models (GGUF)
+export const DEFAULT_GRANITE_CODE_MODEL = 'granite-code-8b';
+export const GRANITE_CODE_3B_MODEL = 'granite-code-3b';
+export const GRANITE_CODE_8B_MODEL = 'granite-code-8b';
+export const GRANITE_CODE_20B_MODEL = 'granite-code-20b';
+export const GRANITE_CODE_34B_MODEL = 'granite-code-34b';
+
 // Model aliases for user convenience.
 export const GEMINI_MODEL_ALIAS_PRO = 'pro';
 export const GEMINI_MODEL_ALIAS_FLASH = 'flash';
 export const GEMINI_MODEL_ALIAS_FLASH_LITE = 'flash-lite';
+
+// Granite Code model aliases
+export const GRANITE_MODEL_ALIAS_3B = 'granite-3b';
+export const GRANITE_MODEL_ALIAS_8B = 'granite-8b';
+export const GRANITE_MODEL_ALIAS_20B = 'granite-20b';
+export const GRANITE_MODEL_ALIAS_34B = 'granite-34b';
 
 export const DEFAULT_GEMINI_EMBEDDING_MODEL = 'gemini-embedding-001';
 
@@ -45,6 +58,18 @@ export function resolveModel(
     }
     case GEMINI_MODEL_ALIAS_FLASH_LITE: {
       return DEFAULT_GEMINI_FLASH_LITE_MODEL;
+    }
+    case GRANITE_MODEL_ALIAS_3B: {
+      return GRANITE_CODE_3B_MODEL;
+    }
+    case GRANITE_MODEL_ALIAS_8B: {
+      return GRANITE_CODE_8B_MODEL;
+    }
+    case GRANITE_MODEL_ALIAS_20B: {
+      return GRANITE_CODE_20B_MODEL;
+    }
+    case GRANITE_MODEL_ALIAS_34B: {
+      return GRANITE_CODE_34B_MODEL;
     }
     default: {
       return requestedModel;

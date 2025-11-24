@@ -83,6 +83,48 @@ export const DEFAULT_MODEL_CONFIGS: ModelConfigServiceConfig = {
         model: 'gemini-2.5-flash-lite',
       },
     },
+    // Granite Code local models (GGUF)
+    'granite-code-base': {
+      extends: 'base',
+      modelConfig: {
+        generateContentConfig: {
+          temperature: 0.7,
+          topP: 0.95,
+          topK: 40,
+          maxOutputTokens: 4096,
+        },
+      },
+    },
+    'granite-code-3b': {
+      extends: 'granite-code-base',
+      modelConfig: {
+        model: 'granite-code-3b',
+      },
+    },
+    'granite-code-8b': {
+      extends: 'granite-code-base',
+      modelConfig: {
+        model: 'granite-code-8b',
+      },
+    },
+    'granite-code-20b': {
+      extends: 'granite-code-base',
+      modelConfig: {
+        model: 'granite-code-20b',
+        generateContentConfig: {
+          maxOutputTokens: 8192,
+        },
+      },
+    },
+    'granite-code-34b': {
+      extends: 'granite-code-base',
+      modelConfig: {
+        model: 'granite-code-34b',
+        generateContentConfig: {
+          maxOutputTokens: 8192,
+        },
+      },
+    },
     // Bases for the internal model configs.
     'gemini-2.5-flash-base': {
       extends: 'base',

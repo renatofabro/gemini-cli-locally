@@ -62,6 +62,18 @@ const external = [
   '@lydell/node-pty-linux-x64',
   '@lydell/node-pty-win32-arm64',
   '@lydell/node-pty-win32-x64',
+  'node-llama-cpp',
+  '@node-llama-cpp/linux-x64',
+  '@node-llama-cpp/linux-x64-cuda',
+  '@node-llama-cpp/linux-x64-vulkan',
+  '@node-llama-cpp/linux-arm64',
+  '@node-llama-cpp/mac-arm64-metal',
+  '@node-llama-cpp/mac-x64',
+  '@node-llama-cpp/win-x64',
+  '@node-llama-cpp/win-x64-cuda',
+  '@node-llama-cpp/win-x64-cuda-ext',
+  '@node-llama-cpp/win-x64-vulkan',
+  '@node-llama-cpp/win-arm64',
 ];
 
 const baseConfig = {

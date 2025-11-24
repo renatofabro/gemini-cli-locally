@@ -67,7 +67,8 @@
     "undici": "^7.10.0",
     "web-tree-sitter": "^0.25.10",
     "ws": "^8.18.0",
-    "zod": "^3.25.76"
+    "zod": "^3.25.76",
+    "node-llama-cpp": "^3.1.1"
   },
   "optionalDependencies": {
     "@lydell/node-pty": "1.1.0",

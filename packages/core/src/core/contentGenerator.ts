@@ -22,6 +22,7 @@ import { LoggingContentGenerator } from './loggingContentGenerator.js';
 import { InstallationManager } from '../utils/installationManager.js';
 import { FakeContentGenerator } from './fakeContentGenerator.js';
 import { RecordingContentGenerator } from './recordingContentGenerator.js';
+import { GGUFContentGenerator } from './ggufContentGenerator.js';
 
 /**
  * Interface abstracting the core functionalities for generating content and counting tokens.
@@ -50,6 +51,7 @@ export enum AuthType {
   USE_VERTEX_AI = 'vertex-ai',
   LEGACY_CLOUD_SHELL = 'cloud-shell',
   COMPUTE_ADC = 'compute-default-credentials',
+  USE_LOCAL_GGUF = 'local-gguf',
 }
 
 export type ContentGeneratorConfig = {
@@ -57,6 +59,9 @@ export type ContentGeneratorConfig = {
   vertexai?: boolean;
   authType?: AuthType;
   proxy?: string;
+  ggufModelPath?: string;
+  ggufContextSize?: number;
+  ggufGpuLayers?: number;
 };
 
 export async function createContentGeneratorConfig(
@@ -98,6 +103,28 @@ export async function createContentGeneratorConfig(
   ) {
     contentGeneratorConfig.apiKey = googleApiKey;
     contentGeneratorConfig.vertexai = true;
+
+    return contentGeneratorConfig;
+  }
+
+  if (authType === AuthType.USE_LOCAL_GGUF) {
+    const ggufModelPath = process.env['GGUF_MODEL_PATH'];
+    const ggufContextSize = process.env['GGUF_CONTEXT_SIZE'];
+    const ggufGpuLayers = process.env['GGUF_GPU_LAYERS'];
+
+    if (!ggufModelPath) {
+      throw new Error(
+        'GGUF_MODEL_PATH environment variable must be set when using local-gguf auth type',
+      );
+    }
+
+    contentGeneratorConfig.ggufModelPath = ggufModelPath;
+    contentGeneratorConfig.ggufContextSize = ggufContextSize
+      ? parseInt(ggufContextSize, 10)
+      : 8192;
+    contentGeneratorConfig.ggufGpuLayers = ggufGpuLayers
+      ? parseInt(ggufGpuLayers, 10)
+      : 0;
 
     return contentGeneratorConfig;
   }
@@ -157,6 +184,21 @@ export async function createContentGenerator(
       });
       return new LoggingContentGenerator(googleGenAI.models, gcConfig);
     }
+
+    if (config.authType === AuthType.USE_LOCAL_GGUF) {
+      if (!config.ggufModelPath) {
+        throw new Error('GGUF model path is required for local-gguf auth type');
+      }
+
+      const ggufGenerator = new GGUFContentGenerator({
+        modelPath: config.ggufModelPath,
+        contextSize: config.ggufContextSize,
+        gpuLayers: config.ggufGpuLayers,
+      });
+
+      return new LoggingContentGenerator(ggufGenerator, gcConfig);
+    }
+
     throw new Error(
       `Error creating contentGenerator: Unsupported authType: ${config.authType}`,
     );
